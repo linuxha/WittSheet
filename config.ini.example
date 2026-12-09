@@ -1,0 +1,33 @@
+# Copy to config.ini and edit.  config.ini is ignored by git.
+
+[gateway]
+# IP address or hostname of the Ecowitt gateway (GW1100/GW2000) the Wittboy reports to
+ip = 192.168.1.50
+# HTTP timeout in seconds
+timeout = 10
+
+[google]
+# Service-account key file (see README "Getting the Google credentials")
+credentials_file = credentials.json
+# The long ID in the sheet URL: https://docs.google.com/spreadsheets/d/<SPREADSHEET_ID>/edit
+spreadsheet_id =
+# Tab name; created automatically if it does not exist
+worksheet = Weather
+
+[run]
+# Seconds between readings in periodic mode (minimum 10)
+interval_seconds = 300
+
+[output]
+# Local copy of the latest reading with IDs replaced by names
+tmp_file = /tmp/wittsheet_latest.json
+id_names_file = id_names.json
+
+[logging]
+# Leave empty to log to stderr only
+log_file =
+# DEBUG, INFO, WARNING, ERROR
+level = INFO
+# Log rotation
+max_bytes = 1048576
+backup_count = 3
