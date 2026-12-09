@@ -1,0 +1,35 @@
+{
+  "common_list": [
+    {"id": "0x02", "val": "45.1", "unit": "F"},
+    {"id": "0x07", "val": "68%"},
+    {"id": "3", "val": "44.0", "unit": "F"},
+    {"id": "0x03", "val": "35.0", "unit": "F"},
+    {"id": "0x0B", "val": "2.24 mph"},
+    {"id": "0x0C", "val": "3.36 mph"},
+    {"id": "0x19", "val": "10.29 mph"},
+    {"id": "0x15", "val": "12.50 W/m2"},
+    {"id": "0x17", "val": "0"},
+    {"id": "0x0A", "val": "270"},
+    {"id": "0x6D", "val": "265"},
+    {"id": "0x99", "val": "1"}
+  ],
+  "piezoRain": [
+    {"id": "srain_piezo", "val": "0"},
+    {"id": "0x0E", "val": "0.00 in/Hr"},
+    {"id": "0x0D", "val": "0.00 in"},
+    {"id": "0x7C", "val": "0.00 in"},
+    {"id": "0x10", "val": "0.00 in"},
+    {"id": "0x11", "val": "0.12 in"},
+    {"id": "0x12", "val": "0.50 in"},
+    {"id": "0x13", "val": "10.00 in", "battery": "5", "voltage": "3.28", "ws90cap_volt": "5.2", "ws90_ver": "153"}
+  ],
+  "rain": [
+    {"id": "0x10", "val": "0.10 in"}
+  ],
+  "wh25": [
+    {"intemp": "70.3", "unit": "F", "inhumi": "40%", "abs": "29.90 inHg", "rel": "30.01 inHg"}
+  ],
+  "lightning": [
+    {"distance": "5 mi", "date": "2026-12-01T14:22:10", "timestamp": "12/01/2026 14:22:10", "count": "0", "battery": "5"}
+  ]
+}
