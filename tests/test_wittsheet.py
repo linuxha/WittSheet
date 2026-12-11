@@ -79,6 +79,34 @@ def test_save_tmp(tmp_path, translated):
     assert saved["values"]["Outdoor Temp"] == "45.1 F"
 
 
-def test_dummy_credentials_rejected():
+def test_dummy_credentials_rejected(tmp_path):
+    # Use our own placeholder file: the repo's credentials.json may hold real keys.
+    creds = tmp_path / "credentials.json"
+    creds.write_text(json.dumps({
+        "type": "service_account",
+        "project_id": "REPLACE_ME_project_id",
+        "private_key": "REPLACE_ME_private_key",
+        "client_email": "REPLACE_ME@REPLACE_ME_project_id.iam.gserviceaccount.com",
+    }))
     with pytest.raises(wittsheet.ConfigError, match="dummy"):
-        wittsheet.check_credentials(ROOT / "credentials.json")
+        wittsheet.check_credentials(creds)
+
+
+def test_missing_credentials_rejected(tmp_path):
+    with pytest.raises(wittsheet.ConfigError, match="not found"):
+        wittsheet.check_credentials(tmp_path / "nope.json")
+
+
+@pytest.mark.parametrize("value", [
+    "1ml-5aGg9fPxQML8_abc",
+    "https://docs.google.com/spreadsheets/d/1ml-5aGg9fPxQML8_abc/edit",
+    "https://docs.google.com/spreadsheets/d/1ml-5aGg9fPxQML8_abc/edit#gid=0",
+    ' "1ml-5aGg9fPxQML8_abc" ',
+])
+def test_normalize_spreadsheet_id(value):
+    assert wittsheet.normalize_spreadsheet_id(value) == "1ml-5aGg9fPxQML8_abc"
+
+
+def test_normalize_spreadsheet_id_rejects_garbage():
+    with pytest.raises(wittsheet.ConfigError):
+        wittsheet.normalize_spreadsheet_id("https://example.com/not-a-sheet")

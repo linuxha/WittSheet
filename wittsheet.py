@@ -222,12 +222,26 @@ def check_credentials(path):
         )
 
 
+def normalize_spreadsheet_id(value):
+    """Accept either a bare spreadsheet ID or a full Google Sheets URL."""
+    value = (value or "").strip().strip("'\"")
+    m = re.search(r"/spreadsheets/d/([A-Za-z0-9_-]+)", value)
+    if m:
+        return m.group(1)
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", value):
+        raise ConfigError(
+            f"google.spreadsheet_id {value!r} is not a valid spreadsheet ID or URL"
+        )
+    return value
+
+
 class SheetWriter:
     """Appends rows to a worksheet, maintaining the header row."""
 
     def __init__(self, credentials_file, spreadsheet_id, worksheet):
         if not spreadsheet_id:
             raise ConfigError("google.spreadsheet_id is not set")
+        spreadsheet_id = normalize_spreadsheet_id(spreadsheet_id)
         check_credentials(credentials_file)
         import gspread  # imported lazily so --no-sheet works without it
 
@@ -354,7 +368,12 @@ def main(argv=None):
         log.error("%s", exc)
         return 2
     except Exception as exc:  # gspread / auth errors
-        log.error("Could not open Google Sheet: %s", exc)
+        msg = str(exc)
+        if "<!DOCTYPE html>" in msg or "<html" in msg:
+            m = re.search(r"<title>(.*?)</title>", msg, re.S)
+            msg = f"{type(exc).__name__}: Google returned an HTML page" + (
+                f" ({m.group(1).strip()})" if m else "")
+        log.error("Could not open Google Sheet: %s", msg)
         return 2
 
     if args.once:
